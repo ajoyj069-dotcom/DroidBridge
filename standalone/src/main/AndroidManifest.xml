@@ -11,10 +11,13 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- User-granted permission for the official Termux RUN_COMMAND service. -->
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="af.shizuku.plus.api" />
+        <package android:name="com.termux" />
         <!-- Launchable apps, so an automation step can offer the app to open. -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
