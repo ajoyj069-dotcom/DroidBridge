@@ -74,6 +74,7 @@ fun CapabilityListItem(
     CapabilityRowKey.Runtime -> R.string.cap_runtime_title
     CapabilityRowKey.RootBackend -> R.string.cap_root_backend_title
     CapabilityRowKey.Shizuku -> R.string.cap_shizuku_title
+    CapabilityRowKey.Termux -> R.string.cap_termux_title
     CapabilityRowKey.LocalNetwork -> R.string.cap_local_network_title
     CapabilityRowKey.NotificationAccess -> R.string.cap_notification_access_title
     CapabilityRowKey.ExactAlarm -> R.string.cap_exact_schedules_title
@@ -92,6 +93,7 @@ fun CapabilityListItem(
     CapabilityRowState.Unavailable -> R.string.state_unavailable
     CapabilityRowState.NotInstalled -> when (row.key) {
         CapabilityRowKey.Shizuku -> R.string.shizuku_state_not_installed
+        CapabilityRowKey.Termux -> R.string.termux_state_not_installed
         else -> R.string.state_not_installed
     }
     CapabilityRowState.CompatRequired -> R.string.shizuku_state_compat_required
@@ -102,6 +104,7 @@ fun CapabilityListItem(
     CapabilityRowState.Connected -> R.string.shizuku_state_connected
     CapabilityRowState.IncompatibleIdentity -> R.string.shizuku_state_incompatible_identity
     CapabilityRowState.NotAllowed -> when (row.key) {
+        CapabilityRowKey.Termux -> R.string.termux_state_not_authorized
         CapabilityRowKey.BatteryOptimization -> R.string.state_battery_optimized
         CapabilityRowKey.BackgroundRestriction -> R.string.state_background_restricted
         else -> R.string.state_not_allowed
@@ -152,6 +155,7 @@ private fun rowTag(key: CapabilityRowKey): String = when (key) {
     CapabilityRowKey.Runtime -> "runtime"
     CapabilityRowKey.RootBackend -> "root_backend"
     CapabilityRowKey.Shizuku -> "shizuku"
+    CapabilityRowKey.Termux -> "termux"
     CapabilityRowKey.LocalNetwork -> "local_network"
     CapabilityRowKey.NotificationAccess -> "notification_access"
     CapabilityRowKey.ExactAlarm -> "exact_alarm"
