@@ -83,6 +83,9 @@
     <string name="cap_runtime_title">DroidBridge Runtime</string>
     <string name="cap_screen_capture_title">Screen capture</string>
     <string name="cap_shizuku_title">Shizuku</string>
+    <string name="cap_termux_title">Termux command access</string>
+    <string name="termux_state_not_installed">Termux is not installed</string>
+    <string name="termux_state_not_authorized">Grant “Run commands in Termux environment” in DroidBridge app permissions. The Termux command connector is still being integrated.</string>
     <string name="cap_vendor_autostart_title">Autostart (manufacturer setting)</string>
     <string name="capabilities_checking">Checking…</string>
     <string name="capabilities_title">Execution &amp; access</string>
