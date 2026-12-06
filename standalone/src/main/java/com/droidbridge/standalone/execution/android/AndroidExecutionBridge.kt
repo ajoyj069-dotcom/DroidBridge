@@ -13,6 +13,7 @@ enum class AndroidPrimitive {
     AppPathFsPrimitive,
     AppProcessStart,
     AppProcessCancel,
+    TermuxProcessStart,
     ContentInspect,
     ContentOpenRead,
     PackageInspect,
