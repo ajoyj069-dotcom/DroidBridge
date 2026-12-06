@@ -50,6 +50,11 @@
         </activity>
 
         <service
+            android:name=".execution.android.TermuxCommandResultService"
+            android:exported="false"
+            android:process=":runtime" />
+
+        <service
             android:name=".runtimehost.DroidBridgeService"
             android:exported="false"
             android:foregroundServiceType="specialUse|mediaProjection"
