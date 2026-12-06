@@ -17,10 +17,18 @@ data class SetupSteps(val access: List<CapabilityRow>, val background: List<Capa
 /** The capability facts of the App edition, which runs every primitive through Android and Shizuku. */
 object CapabilityRows {
     /** [notificationListenerGranted]: the system setting, which the Runtime only learns from a connected listener. */
-    fun project(reported: RuntimeSnapshot, notificationListenerGranted: Boolean): List<CapabilityRow> = buildList {
+    fun project(
+        reported: RuntimeSnapshot,
+        notificationListenerGranted: Boolean,
+        termuxInstalled: Boolean = false,
+        termuxPermissionGranted: Boolean = false,
+    ): List<CapabilityRow> = buildList {
         val snapshot = settled(reported, notificationListenerGranted)
         add(runtime(snapshot))
         add(shizuku(snapshot))
+        if (termuxInstalled && !termuxPermissionGranted) {
+            add(CapabilityRow(CapabilityRowKey.Termux, CapabilityRowState.NotAllowed, CapabilityAction.OpenAppDetails))
+        }
 
         val localNetwork = snapshot.grant("android.local_network")
         if (snapshot.sdkInt == 37 && localNetwork.state != AvailabilityState.Available) {
