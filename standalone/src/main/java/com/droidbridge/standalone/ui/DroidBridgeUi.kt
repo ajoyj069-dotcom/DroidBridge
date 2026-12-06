@@ -236,6 +236,8 @@ private val checkingCapabilityStates = setOf(CapabilityRowState.Starting, Capabi
 private data class DeviceSetupState(
     val background: BackgroundFacts,
     val shizukuInstalled: Boolean,
+    val termuxInstalled: Boolean,
+    val termuxPermissionGranted: Boolean,
     val notificationListenerGranted: Boolean,
 )
 
@@ -246,6 +248,8 @@ private fun rememberDeviceSetup(state: AppUiState): DeviceSetupState {
     fun read() = DeviceSetupState(
         DeviceSetup.backgroundFacts(context, confirmations.autostart, confirmations.recentsLock),
         DeviceSetup.shizukuInstalled(context),
+        DeviceSetup.termuxInstalled(context),
+        DeviceSetup.termuxRunCommandPermissionGranted(context),
         DeviceSetup.notificationListenerGranted(
             context,
             (context.applicationContext as DroidBridgeApplication).requireAppGraph().notificationListener,
@@ -377,7 +381,9 @@ private fun NavigationRoot(state: AppUiState, viewModel: AppViewModel, graph: Ap
                 val snapshot = (state.clientState as? ClientState.Available)?.snapshot
                 val connectionEnabled = homeState.tunnel?.enabled == true ||
                     homeState.projection?.mcp?.let { it != HomeMcpRow.Off } == true
-                val rows = snapshot?.let { CapabilityRows.project(it, setup.notificationListenerGranted) }.orEmpty()
+                val rows = snapshot?.let {
+                    CapabilityRows.project(it, setup.notificationListenerGranted, setup.termuxInstalled, setup.termuxPermissionGranted)
+                }.orEmpty()
                 val attention = rows.filter { it.action != null && it.state !in settledCapabilityStates } +
                     BackgroundRows.attention(setup.background, BackgroundRows.keeper(snapshot, state.keepAliveEnabled), connectionEnabled)
                 // Without a snapshot nothing has been checked yet, which is not the same as all set.
