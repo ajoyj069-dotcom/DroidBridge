@@ -4,6 +4,7 @@ enum class CapabilityRowKey {
     Runtime,
     RootBackend,
     Shizuku,
+    Termux,
     LocalNetwork,
     NotificationAccess,
     ExactAlarm,
