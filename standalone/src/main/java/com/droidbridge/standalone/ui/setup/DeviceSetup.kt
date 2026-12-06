@@ -39,6 +39,15 @@ object DeviceSetup {
     /** The Shizuku app is installed; whether it runs and authorizes this App is a Runtime fact. */
     fun shizukuInstalled(context: Context): Boolean = ShizukuManagers.anyInstalled(context)
 
+    /** Termux package visibility is declared explicitly in the app manifest. */
+    fun termuxInstalled(context: Context): Boolean = runCatching {
+        context.packageManager.getPackageInfo("com.termux", 0)
+    }.isSuccess
+
+    /** The dangerous permission Termux requires before accepting RUN_COMMAND intents. */
+    fun termuxRunCommandPermissionGranted(context: Context): Boolean =
+        context.checkSelfPermission("com.termux.permission.RUN_COMMAND") == PackageManager.PERMISSION_GRANTED
+
     /** Installed from a file or browser rather than a store, so Android restricts its accessibility switch. */
     fun restrictedSettingsApply(context: Context): Boolean = Build.VERSION.SDK_INT >= 33 && runCatching {
         context.packageManager.getInstallSourceInfo(context.packageName).packageSource != PackageInstaller.PACKAGE_SOURCE_STORE
